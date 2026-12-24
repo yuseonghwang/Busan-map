@@ -188,7 +188,7 @@ h1,h2,h3,p{margin:0}
 .acc-item.yes{background:var(--yes-bg); color:var(--yes-fg)}
 .acc-item.no{background:var(--no-bg); color:var(--no-fg)}
 .acc-item.unk{background:var(--unk-bg); color:var(--unk-fg)}
-.acc-item .st{font-size:13px; font-weight:700}
+.acc-item .st{font-size:13px; font-weight:700; white-space:nowrap; flex:none}
 .acc-item small{display:block;font-size:11px;font-weight:600;opacity:.8}
 .h4-sub{font-weight:500; font-size:12.5px}
 .acc-none{margin:0; padding:10px 12px; border-radius:12px; background:var(--unk-bg); color:var(--muted); font-size:13.5px; line-height:1.5}
