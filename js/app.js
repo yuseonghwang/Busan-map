@@ -222,6 +222,7 @@ function sourceShort(f) {
     culture: "한국문화정보원 문화관광지",
     station: "부산교통공사 역사 편의시설",
     welfare: "부산시 장애인주간이용시설",
+    pub: "공공기관 공식 안내·지도 확인",
     sample: "예시 데이터",
   };
   return m[f.sourceId] || "";
@@ -245,6 +246,29 @@ function render() {
   renderDistrictSelect();
   const hint = $("#districtHint");
   hint.textContent = "";
+  hint.onclick = null;
+  const qq = state.q.trim().toLowerCase();
+  if (qq) {
+    // 지금 고른 구·군에 없어도 다른 구·군에 검색 결과가 있으면 바꿔 볼 수 있게 알려 줍니다.
+    const others = {};
+    state.data.facilities.forEach(f => {
+      if (f.isSample || f.district === state.district) return;
+      if (itemHaystack(f).includes(qq)) others[f.district] = (others[f.district] || 0) + 1;
+    });
+    const ranked = Object.entries(others).sort((a, b) => b[1] - a[1]);
+    const curCount = listAll.filter(f => itemHaystack(f).includes(qq)).length;
+    if (ranked.length && (curCount === 0 || ranked[0][1] > curCount)) {
+      const [d, n] = ranked[0];
+      hint.innerHTML = `<button type="button" class="hint-btn" data-goto-district="${esc(d)}">${esc(d)} ${n}곳 보기 →</button>`;
+      hint.onclick = e => {
+        const b = e.target.closest("[data-goto-district]");
+        if (!b) return;
+        state.district = b.dataset.gotoDistrict;
+        state.dong = "전체";
+        render();
+      };
+    }
+  }
   renderDongChips();
   renderTypeChips();
   renderAccessChips();

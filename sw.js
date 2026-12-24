@@ -1,5 +1,5 @@
 /* 단순 오프라인 캐시 서비스워커 (앱 껍데기 캐시, 데이터는 네트워크 우선 → 최신 JSON 유지) */
-const CACHE = "부산편의시설지도-v3";
+const CACHE = "부산편의시설지도-v4";
 const SHELL = ["./", "./index.html", "./css/style.css", "./js/app.js", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {
