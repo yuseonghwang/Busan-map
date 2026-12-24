@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e6fd9">
+<meta name="description" content="부산 장애인 편의시설 지도 — 경사로·엘리베이터·장애인 화장실·장애인 주차장·입식 테이블 정보 (사상구 중심, 실제 공개자료)">
+<title>부산 장애인 편의시설 지도</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">♿</div>
+    <div class="brand-text">
+      <h1 id="appTitle">부산 장애인 편의시설 지도</h1>
+      <p id="subtitle">사상구 중심 · 실제 공개자료</p>
+    </div>
+  </div>
+  <button type="button" id="btnInfo" class="round-btn" aria-label="데이터 출처와 안내 보기">i</button>
+</header>
+
+<div class="searchbar" role="search">
+  <span class="search-ico" aria-hidden="true">🔍</span>
+  <input id="q" type="search" placeholder="시설명·주소 검색 (예: 국밥, 모라역)" autocomplete="off" enterkeyhint="search" aria-label="시설명 또는 주소 검색">
+  <button type="button" id="btnClear" class="clear-btn" hidden aria-label="검색어 지우기">✕</button>
+</div>
+
+<section class="filters" aria-label="검색 조건">
+  <div class="district-row">
+    <label for="district">지역(구·군)</label>
+    <select id="district"></select>
+    <span id="districtHint" class="hint"></span>
+  </div>
+  <div class="chips" id="dongChips" role="group" aria-label="동 선택"></div>
+  <div class="chips" id="typeChips" role="group" aria-label="시설 유형"></div>
+  <div class="chips access-chips" id="accessChips" role="group" aria-label="편의시설 보유 필터"></div>
+  <div class="toolbar">
+    <button type="button" id="btnSort" class="sort-btn" aria-pressed="false"><span aria-hidden="true">📍</span> 거리순</button>
+    <span id="baseLabel" class="base-label"></span>
+    <span class="spacer"></span>
+    <strong id="countLabel" class="count-label" aria-live="polite"></strong>
+  </div>
+</section>
+
+<div id="dataBanner" class="banner" role="note"></div>
+
+<main id="list" class="list" aria-label="검색 결과"></main>
+<div id="empty" class="empty" hidden></div>
+
+<nav class="bottom-nav" aria-label="화면 전환">
+  <button type="button" class="nav-btn active" data-tab="list" aria-pressed="true"><span class="nav-ico" aria-hidden="true">📋</span><span>목록</span></button>
+  <button type="button" class="nav-btn" data-tab="fav" aria-pressed="false"><span class="nav-ico" aria-hidden="true">★</span><span>즐겨찾기 <span id="favCount" class="nav-count">0</span></span></button>
+</nav>
+
+<!-- 상세 시트 -->
+<div id="sheetBackdrop" class="backdrop" hidden></div>
+<section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" hidden>
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <button type="button" id="shClose" class="sheet-close" aria-label="상세 닫기">✕</button>
+  <div id="shBody" class="sheet-body"></div>
+</section>
+
+<!-- 안내/제보 모달 -->
+<div id="modalBackdrop" class="backdrop" hidden></div>
+<section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-head">
+    <h2 id="modalTitle"></h2>
+    <button type="button" id="modalClose" class="sheet-close static" aria-label="닫기">✕</button>
+  </div>
+  <div id="modalBody" class="modal-body"></div>
+</section>
+
+<!-- 자료집 사진 크게 보기 -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="조사자료 사진 크게 보기" hidden>
+  <button type="button" id="lightboxClose" class="lightbox-close" aria-label="사진 닫기">✕</button>
+  <img id="lightboxImg" alt="">
+  <p id="lightboxCap" class="lightbox-cap"></p>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
